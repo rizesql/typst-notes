@@ -26,7 +26,9 @@
 // Statement figures share this kind prefix, so the rules below match every kind,
 // including ones a course defines with `statement`.
 #let _statement-prefix = "statement:"
-#let _is-statement(fig) = type(fig.kind) == str and fig.kind.starts-with(_statement-prefix)
+#let _is-statement(fig) = (
+  type(fig.kind) == str and fig.kind.starts-with(_statement-prefix)
+)
 
 // The note a location belongs to: the last `<note>` marker before it.
 #let _note-at(loc) = {
@@ -243,6 +245,22 @@
   ))
   show heading.where(level: 3): set text(size: 1.08em)
   show heading.where(level: 3): set block(above: 1.8em, below: 0.8em)
+
+  // Tables after Tufte and booktabs: no vertical rules, no cell grid. A rule above the
+  // header, a hairline under it and a rule closing the table; alignment carries the
+  // columns. The closing rule comes from a block because a stroke function can't tell
+  // which row is last.
+  set table(
+    stroke: (_, y) => (
+      top: if y == 0 { 0.8pt + ink } else if y == 1 { 0.4pt + ink-3 },
+    ),
+    inset: (x: 0.5em, y: 0.42em),
+  )
+  show table: set par(justify: false)
+  // Tabular figures so right-aligned numbers line up digit by digit.
+  show table: set text(number-width: "tabular")
+  show table: it => block(stroke: (bottom: 0.8pt + ink), it)
+  show table.cell.where(y: 0): set text(fill: ink-2)
 
   show ref: _note-ref
   // In a display equation, a reference justifies a step: secondary to the step itself.
