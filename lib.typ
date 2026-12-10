@@ -255,11 +255,13 @@
       top: if y == 0 { 0.8pt + ink } else if y == 1 { 0.4pt + ink-3 },
     ),
     inset: (x: 0.5em, y: 0.42em),
+    // Cells would inherit the `center` that places the table below.
+    align: start,
   )
   show table: set par(justify: false)
   // Tabular figures so right-aligned numbers line up digit by digit.
   show table: set text(number-width: "tabular")
-  show table: it => block(stroke: (bottom: 0.8pt + ink), it)
+  show table: it => align(center, block(stroke: (bottom: 0.8pt + ink), it))
   show table.cell.where(y: 0): set text(fill: ink-2)
 
   show ref: _note-ref
